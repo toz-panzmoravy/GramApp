@@ -78,8 +78,8 @@ export function SettingsPage() {
 
       <div className="rounded-2xl border border-zinc-200 bg-white p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100">
-            <Upload size={18} className="text-amber-600" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100">
+            <Upload size={18} className="text-sky-700" />
           </div>
           <div>
             <div className="text-sm font-semibold text-zinc-900">Import zálohy</div>

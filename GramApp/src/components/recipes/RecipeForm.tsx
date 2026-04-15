@@ -15,7 +15,7 @@ type Props = {
 }
 
 const inputCls =
-  'w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4'
+  'w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4'
 
 export function RecipeForm({ title, submitLabel, initial, onSubmit, onCancel }: Props) {
   const defaults: BaseRecipeInput = useMemo(
@@ -85,7 +85,7 @@ export function RecipeForm({ title, submitLabel, initial, onSubmit, onCancel }: 
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as IngredientCategory)}
-            className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+            className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
           >
             {categories.map((c) => (
               <option key={c} value={c}>{categoryLabels[c]}</option>
@@ -130,7 +130,7 @@ export function RecipeForm({ title, submitLabel, initial, onSubmit, onCancel }: 
         )}
         <button
           disabled={!canSubmit || busy}
-          className="rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 disabled:opacity-50"
+          className="rounded-xl bg-sky-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 disabled:opacity-50"
           type="submit"
         >
           {busy ? 'Ukládám…' : submitLabel}

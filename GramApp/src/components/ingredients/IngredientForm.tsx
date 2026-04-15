@@ -14,7 +14,7 @@ type Props = {
 }
 
 const inputCls =
-  'w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4'
+  'w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4'
 
 export function IngredientForm({ title, submitLabel, initial, onSubmit, onCancel }: Props) {
   const defaults: BaseIngredientInput = useMemo(
@@ -112,7 +112,7 @@ export function IngredientForm({ title, submitLabel, initial, onSubmit, onCancel
             <select
               value={packageUnit}
               onChange={(e) => setPackageUnit(e.target.value as Unit)}
-              className="w-20 shrink-0 rounded-xl border border-zinc-200 bg-white px-2 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+              className="w-20 shrink-0 rounded-xl border border-zinc-200 bg-white px-2 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
             >
               {unitOptions.map((u) => (
                 <option key={u} value={u}>{u}</option>
@@ -138,7 +138,7 @@ export function IngredientForm({ title, submitLabel, initial, onSubmit, onCancel
           <select
             value={unit}
             onChange={(e) => setUnit(e.target.value as Unit)}
-            className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+            className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
           >
             {unitOptions.map((u) => (
               <option key={u} value={u}>{u}</option>
@@ -170,7 +170,7 @@ export function IngredientForm({ title, submitLabel, initial, onSubmit, onCancel
         )}
         <button
           disabled={!canSubmit || busy}
-          className="rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 disabled:opacity-50"
+          className="rounded-xl bg-sky-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 disabled:opacity-50"
           type="submit"
         >
           {busy ? 'Ukládám…' : submitLabel}

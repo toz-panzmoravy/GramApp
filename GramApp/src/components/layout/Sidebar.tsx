@@ -13,7 +13,7 @@ export function Sidebar() {
     <div className="flex h-full flex-col">
       <div className="border-b border-zinc-100 px-5 py-5">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500 text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-600 text-white">
             <UtensilsCrossed size={16} />
           </div>
           <div>
@@ -33,7 +33,7 @@ export function Sidebar() {
               [
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-amber-50 text-amber-700'
+                  ? 'bg-sky-50 text-sky-800'
                   : 'text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900',
               ].join(' ')
             }
@@ -42,7 +42,7 @@ export function Sidebar() {
               <>
                 <Icon
                   size={16}
-                  className={isActive ? 'text-amber-500' : 'text-zinc-400'}
+                  className={isActive ? 'text-sky-600' : 'text-zinc-400'}
                 />
                 {label}
               </>

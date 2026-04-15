@@ -9,7 +9,7 @@ import { useToastStore } from '../stores/toastStore'
 const UNITS: Unit[] = ['g', 'kg', 'ml', 'l', 'ks']
 
 const inputCls =
-  'rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4 placeholder:text-zinc-400'
+  'rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4 placeholder:text-zinc-400'
 
 export function IngredientsPage() {
   const { items, loading, error, load, create, update, addPrice, remove } = useIngredientStore()
@@ -67,15 +67,15 @@ export function IngredientsPage() {
           <h1 className="text-lg font-bold text-zinc-900">Suroviny</h1>
           <p className="text-sm text-zinc-500">Rychle přidávej, inline edituj, historii otevři šipkou.</p>
         </div>
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100">
-          <Package size={18} className="text-amber-600" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100">
+          <Package size={18} className="text-sky-700" />
         </div>
       </div>
 
       {/* Rychlé přidání */}
       <div className="rounded-2xl border border-zinc-200 bg-white p-3">
         <div className="mb-2 flex items-center gap-1.5">
-          <Plus size={13} className="text-amber-500" />
+          <Plus size={13} className="text-sky-600" />
           <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
             Rychlé přidání
           </span>
@@ -114,7 +114,7 @@ export function IngredientsPage() {
             <select
               value={newUnit}
               onChange={(e) => setNewUnit(e.target.value as Unit)}
-              className="rounded-xl border border-zinc-200 bg-white px-2 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+              className="rounded-xl border border-zinc-200 bg-white px-2 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
             >
               {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
             </select>
@@ -134,7 +134,7 @@ export function IngredientsPage() {
             type="button"
             disabled={!canAdd || adding}
             onClick={handleAdd}
-            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 disabled:opacity-40"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 disabled:opacity-40"
           >
             <Plus size={14} />
             {adding ? 'Přidávám…' : 'Přidat'}
@@ -158,8 +158,8 @@ export function IngredientsPage() {
           </div>
         ) : items.length === 0 ? (
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-10 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50">
-              <Package size={22} className="text-amber-500" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50">
+              <Package size={22} className="text-sky-600" />
             </div>
             <div>
               <div className="font-semibold text-zinc-800">Žádné suroviny</div>

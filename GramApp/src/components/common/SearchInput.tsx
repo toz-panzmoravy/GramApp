@@ -17,7 +17,7 @@ export function SearchInput({ value, onChange, placeholder }: Props) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder ?? 'Hledat…'}
-        className="w-full rounded-xl border border-zinc-200 bg-white py-2 pl-9 pr-3 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+        className="w-full rounded-xl border border-zinc-200 bg-white py-2 pl-9 pr-3 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
       />
     </div>
   )

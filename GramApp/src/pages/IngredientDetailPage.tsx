@@ -13,7 +13,7 @@ import { useToastStore } from '../stores/toastStore'
 const unitOptions: Unit[] = ['g', 'kg', 'ml', 'l', 'ks']
 
 const inputCls =
-  'w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4'
+  'w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4'
 
 export function IngredientDetailPage() {
   const params = useParams()
@@ -60,7 +60,7 @@ export function IngredientDetailPage() {
     return (
       <div className="grid gap-3">
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 text-sm text-zinc-700">Surovina nenalezena.</div>
-        <Link className="text-sm font-medium text-amber-600 hover:underline" to="/suroviny">← Zpět na seznam</Link>
+        <Link className="text-sm font-medium text-sky-700 hover:underline" to="/suroviny">← Zpět na seznam</Link>
       </div>
     )
   }
@@ -101,7 +101,7 @@ export function IngredientDetailPage() {
 
       <div className="rounded-2xl border border-zinc-200 bg-white p-5">
         <div className="mb-4 flex items-center gap-2">
-          <Plus size={16} className="text-amber-500" />
+          <Plus size={16} className="text-sky-600" />
           <span className="text-sm font-semibold text-zinc-900">Zaznamenat novou cenu</span>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -127,7 +127,7 @@ export function IngredientDetailPage() {
             <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Jednotka</span>
             <select
               value={packageUnit} onChange={(e) => setPackageUnit(e.target.value as Unit)}
-              className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+              className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
             >
               {unitOptions.map((u) => <option key={u} value={u}>{u}</option>)}
             </select>
@@ -145,7 +145,7 @@ export function IngredientDetailPage() {
           <button
             type="button"
             disabled={!canAddPrice || addingPrice}
-            className="flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-600 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
             onClick={async () => {
               setAddingPrice(true)
               try {
@@ -169,7 +169,7 @@ export function IngredientDetailPage() {
 
       <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
         <div className="flex items-center gap-2 border-b border-zinc-100 px-5 py-4">
-          <Clock size={15} className="text-amber-500" />
+          <Clock size={15} className="text-sky-600" />
           <span className="text-sm font-semibold text-zinc-900">Historie cen</span>
           <span className="ml-auto rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-semibold text-zinc-600">
             {history.length}

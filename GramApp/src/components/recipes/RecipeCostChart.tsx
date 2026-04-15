@@ -109,7 +109,7 @@ export function RecipeCostChart(props: {
     return (
       <div className="rounded-2xl border border-zinc-200 bg-white p-5">
         <div className="mb-2 flex items-center gap-2">
-          <TrendingUp size={16} className="text-amber-500" />
+          <TrendingUp size={16} className="text-sky-600" />
           <div className="text-sm font-semibold text-zinc-900">Vývoj ceny receptu</div>
         </div>
         <div className="text-sm text-zinc-500">
@@ -122,7 +122,7 @@ export function RecipeCostChart(props: {
   return (
     <div className="rounded-2xl border border-zinc-200 bg-white p-5">
       <div className="mb-3 flex items-center gap-2">
-        <TrendingUp size={16} className="text-amber-500" />
+        <TrendingUp size={16} className="text-sky-600" />
         <div className="text-sm font-semibold text-zinc-900">Vývoj ceny receptu</div>
         <div className="ml-auto text-xs font-semibold text-zinc-500">{points.length} bodů</div>
       </div>
@@ -154,7 +154,7 @@ export function RecipeCostChart(props: {
             <Line
               type="monotone"
               dataKey="total"
-              stroke="#f59e0b"
+              stroke="#0284c7"
               strokeWidth={2}
               dot={false}
             />

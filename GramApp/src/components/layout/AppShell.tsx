@@ -36,13 +36,13 @@ export function AppShell() {
               className={({ isActive }) =>
                 [
                   'flex flex-1 flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-semibold transition-colors',
-                  isActive ? 'text-amber-600' : 'text-zinc-400',
+                  isActive ? 'text-sky-700' : 'text-zinc-400',
                 ].join(' ')
               }
             >
               {({ isActive }) => (
                 <>
-                  <Icon size={20} className={isActive ? 'text-amber-500' : 'text-zinc-400'} />
+                  <Icon size={20} className={isActive ? 'text-sky-600' : 'text-zinc-400'} />
                   {label}
                 </>
               )}

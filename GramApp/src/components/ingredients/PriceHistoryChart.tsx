@@ -34,7 +34,7 @@ export function PriceHistoryChart({ history }: Props) {
   return (
     <div className="rounded-2xl border border-zinc-200 bg-white p-5">
       <div className="mb-3 flex items-center gap-2">
-        <TrendingUp size={16} className="text-amber-500" />
+        <TrendingUp size={16} className="text-sky-600" />
         <span className="text-sm font-semibold text-zinc-900">Vývoj ceny</span>
       </div>
       <div className="h-52">
@@ -55,8 +55,8 @@ export function PriceHistoryChart({ history }: Props) {
               type="monotone"
               dataKey="cena"
               strokeWidth={2.5}
-              stroke="#f59e0b"
-              dot={{ fill: '#f59e0b', r: 4 }}
+              stroke="#0284c7"
+              dot={{ fill: '#0284c7', r: 4 }}
               activeDot={{ r: 6 }}
             />
           </LineChart>

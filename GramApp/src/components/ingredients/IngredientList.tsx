@@ -63,10 +63,10 @@ function EditRow({
   }
 
   const inputCls =
-    'w-full rounded-lg border border-amber-300 bg-amber-50/60 px-2 py-1.5 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200'
+    'w-full rounded-lg border border-sky-200 bg-sky-50/60 px-2 py-1.5 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200'
 
   return (
-    <tr className="border-t border-zinc-100 bg-amber-50/30">
+    <tr className="border-t border-zinc-100 bg-sky-50/30">
       <td className="px-3 py-2">
         <input
           value={name}
@@ -90,7 +90,7 @@ function EditRow({
           <select
             value={packageUnit}
             onChange={(e) => setPackageUnit(e.target.value as Unit)}
-            className="rounded-lg border border-amber-300 bg-amber-50/60 px-1.5 py-1.5 text-sm outline-none focus:border-amber-500"
+            className="rounded-lg border border-sky-200 bg-sky-50/60 px-1.5 py-1.5 text-sm outline-none focus:border-sky-500"
           >
             {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
           </select>
@@ -107,7 +107,7 @@ function EditRow({
             title="Uložit (Enter)"
             disabled={!canSave || saving}
             onClick={handleSave}
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-40"
+            className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-600 text-white hover:bg-sky-700 disabled:opacity-40"
           >
             <Check size={13} />
           </button>
@@ -162,7 +162,7 @@ function NormalRow({
               href={rohlikUrl}
               target="_blank"
               rel="noreferrer"
-              className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700 hover:bg-amber-200"
+              className="shrink-0 rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-semibold text-sky-800 hover:bg-sky-200"
               title="Otevřít na Rohlík.cz"
             >
               Rohlík
@@ -184,7 +184,7 @@ function NormalRow({
             type="button"
             title="Upravit"
             onClick={onEdit}
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-400 hover:bg-amber-100 hover:text-amber-600"
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-400 hover:bg-sky-100 hover:text-sky-700"
           >
             <Pencil size={13} />
           </button>

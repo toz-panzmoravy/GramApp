@@ -1,12 +1,13 @@
-import { Plus, Trash2, UtensilsCrossed } from 'lucide-react'
+import { History, Plus, Trash2, UtensilsCrossed } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { PageLoader } from '../components/common/Spinner'
 import { RecipeCostChart } from '../components/recipes/RecipeCostChart'
 import { RecipeForm } from '../components/recipes/RecipeForm'
-import type { Unit } from '../db/models'
+import type { PriceHistory, Unit } from '../db/models'
 import { calcRecipeRowCostCzk, formatCurrencyCzk, safeRound, unitFamily } from '../db/models'
 import { categoryColors, categoryLabels } from '../lib/categories'
+import { listPriceHistoryForIngredients } from '../db/repositories'
 import { useIngredientStore } from '../stores/ingredientStore'
 import { useRecipeStore } from '../stores/recipeStore'
 import { useToastStore } from '../stores/toastStore'
@@ -14,7 +15,7 @@ import { useToastStore } from '../stores/toastStore'
 const unitOptions: Unit[] = ['g', 'kg', 'ml', 'l', 'ks']
 
 const selectCls =
-  'rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4'
+  'rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4'
 
 export function RecipeDetailPage() {
   const params = useParams()
@@ -39,6 +40,8 @@ export function RecipeDetailPage() {
   const [newUnit, setNewUnit] = useState<Unit>('g')
   const [adding, setAdding] = useState(false)
 
+  const [ingredientPriceHistory, setIngredientPriceHistory] = useState<PriceHistory[]>([])
+
   useEffect(() => { void loadIngredients() }, [loadIngredients])
 
   useEffect(() => {
@@ -54,6 +57,25 @@ export function RecipeDetailPage() {
     })()
     return () => { alive = false }
   }, [navigate, recipeId, getRecipeById])
+
+  useEffect(() => {
+    let alive = true
+    ;(async () => {
+      if (!recipe) {
+        setIngredientPriceHistory([])
+        return
+      }
+      const ids = [...new Set(recipe.items.map((x) => x.ingredientId))]
+      if (ids.length === 0) {
+        setIngredientPriceHistory([])
+        return
+      }
+      const rows = await listPriceHistoryForIngredients(ids)
+      if (!alive) return
+      setIngredientPriceHistory(rows)
+    })()
+    return () => { alive = false }
+  }, [recipe])
 
   const ingredientsById = useMemo(() => {
     const m = new Map<number, (typeof ingredientItems)[number]>()
@@ -77,13 +99,65 @@ export function RecipeDetailPage() {
     return { rows, total }
   }, [ingredientsById, recipe?.items])
 
+  type IngredientPriceChangeRow =
+    | {
+        kind: 'change'
+        ingredientId: number
+        name: string
+        at: string
+        prev: PriceHistory
+        cur: PriceHistory
+        delta: number
+      }
+    | {
+        kind: 'single'
+        ingredientId: number
+        name: string
+        at: string
+        price: number
+      }
+    | {
+        kind: 'none'
+        ingredientId: number
+        name: string
+      }
+
+  const ingredientPriceChangeRows = useMemo<IngredientPriceChangeRow[]>(() => {
+    const byId = new Map<number, PriceHistory[]>()
+    for (const h of ingredientPriceHistory) {
+      const arr = byId.get(h.ingredientId) ?? []
+      arr.push(h)
+      byId.set(h.ingredientId, arr)
+    }
+    for (const [id, arr] of byId) {
+      arr.sort((a, b) => a.recordedAt.localeCompare(b.recordedAt))
+      byId.set(id, arr)
+    }
+
+    const ids = [...new Set((recipe?.items ?? []).map((x) => x.ingredientId))]
+    return ids.map((ingredientId) => {
+      const ing = ingredientsById.get(ingredientId)
+      const hist = byId.get(ingredientId) ?? []
+      const name = ing?.name ?? 'Neznámá surovina'
+      if (hist.length === 0) return { kind: 'none', ingredientId, name }
+      if (hist.length === 1) {
+        const only = hist[0]!
+        return { kind: 'single', ingredientId, name, at: only.recordedAt, price: only.price }
+      }
+      const prev = hist[hist.length - 2]!
+      const cur = hist[hist.length - 1]!
+      const delta = cur.price - prev.price
+      return { kind: 'change', ingredientId, name, at: cur.recordedAt, prev, cur, delta }
+    })
+  }, [ingredientPriceHistory, ingredientsById, recipe?.items])
+
   if (loading) return <PageLoader />
 
   if (!recipe) {
     return (
       <div className="grid gap-3">
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 text-sm text-zinc-700">Recept nenalezen.</div>
-        <Link className="text-sm font-medium text-amber-600 hover:underline" to="/recepty">← Zpět na seznam</Link>
+        <Link className="text-sm font-medium text-sky-700 hover:underline" to="/recepty">← Zpět na seznam</Link>
       </div>
     )
   }
@@ -134,7 +208,7 @@ export function RecipeDetailPage() {
 
       <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
         <div className="flex items-center gap-2 border-b border-zinc-100 px-5 py-4">
-          <UtensilsCrossed size={15} className="text-amber-500" />
+          <UtensilsCrossed size={15} className="text-sky-600" />
           <span className="text-sm font-semibold text-zinc-900">Suroviny v receptu</span>
           <span className="ml-auto rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-semibold text-zinc-600">
             {computed.rows.length}
@@ -161,13 +235,13 @@ export function RecipeDetailPage() {
                 <tr key={it.id} className="group border-t border-zinc-100 transition-colors hover:bg-zinc-50/60">
                   <td className="px-5 py-3">
                     {ing ? (
-                      <Link className="font-medium text-zinc-900 hover:text-amber-700" to={`/suroviny/${ing.id}`}>
+                      <Link className="font-medium text-zinc-900 hover:text-sky-800" to={`/suroviny/${ing.id}`}>
                         {ing.name}
                       </Link>
                     ) : (
                       <span className="text-zinc-500">Neznámá surovina</span>
                     )}
-                    {note && <div className="mt-0.5 text-xs text-amber-700">{note}</div>}
+                    {note && <div className="mt-0.5 text-xs text-sky-800">{note}</div>}
                   </td>
                   <td className="px-4 py-3 text-zinc-600">
                     {safeRound(it.amount, 3)} {it.unit}
@@ -199,14 +273,14 @@ export function RecipeDetailPage() {
 
       <div className="rounded-2xl border border-zinc-200 bg-white p-5">
         <div className="mb-4 flex items-center gap-2">
-          <Plus size={16} className="text-amber-500" />
+          <Plus size={16} className="text-sky-600" />
           <span className="text-sm font-semibold text-zinc-900">Přidat surovinu do receptu</span>
         </div>
 
         {ingredientItems.length === 0 ? (
           <div className="text-sm text-zinc-500">
             Nejdřív si založ{' '}
-            <Link className="font-semibold text-amber-600 hover:underline" to="/suroviny">
+            <Link className="font-semibold text-sky-700 hover:underline" to="/suroviny">
               suroviny
             </Link>
             .
@@ -236,7 +310,7 @@ export function RecipeDetailPage() {
                   step={0.1}
                   value={newAmount}
                   onChange={(e) => setNewAmount(e.target.value)}
-                  className="rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+                  className="rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
                 />
               </label>
 
@@ -255,7 +329,7 @@ export function RecipeDetailPage() {
               <button
                 type="button"
                 disabled={newIngredientId === '' || Number(newAmount) <= 0 || adding}
-                className="flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-600 disabled:opacity-50"
+                className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
                 onClick={async () => {
                   if (newIngredientId === '') return
                   const amount = Number(String(newAmount).replace(',', '.'))
@@ -278,6 +352,82 @@ export function RecipeDetailPage() {
               </button>
             </div>
           </>
+        )}
+      </div>
+
+      <div className="rounded-2xl border border-zinc-200 bg-white p-5">
+        <div className="mb-3 flex items-center gap-2">
+          <History size={16} className="text-sky-600" />
+          <div className="text-sm font-semibold text-zinc-900">Změny cen surovin (informace)</div>
+        </div>
+
+        {computed.rows.length === 0 ? (
+          <div className="text-sm text-zinc-500">Až přidáš suroviny do receptu, uvidíš tu poslední změny cen.</div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[720px] text-left text-sm">
+              <thead className="border-b border-zinc-100 bg-zinc-50/80 text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                <tr>
+                  <th className="px-4 py-3">Surovina</th>
+                  <th className="px-4 py-3">Datum změny</th>
+                  <th className="px-4 py-3">Předchozí cena / bal.</th>
+                  <th className="px-4 py-3">Nová cena / bal.</th>
+                  <th className="px-4 py-3">Změna</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ingredientPriceChangeRows.map((row) => (
+                  <tr key={row.ingredientId} className="border-t border-zinc-100">
+                    <td className="px-4 py-3">
+                      <Link className="font-semibold text-zinc-900 hover:text-sky-800" to={`/suroviny/${row.ingredientId}`}>
+                        {row.name}
+                      </Link>
+                    </td>
+                    {row.kind === 'change' ? (
+                      <>
+                        <td className="px-4 py-3 text-zinc-600">
+                          {new Date(row.at).toLocaleString('cs-CZ')}
+                        </td>
+                        <td className="px-4 py-3 text-zinc-700">
+                          <div className="font-medium text-zinc-900">{formatCurrencyCzk(row.prev.price)}</div>
+                          <div className="text-xs text-zinc-500">
+                            {safeRound(row.prev.packageSize, 2)} {row.prev.packageUnit}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3 text-zinc-700">
+                          <div className="font-medium text-zinc-900">{formatCurrencyCzk(row.cur.price)}</div>
+                          <div className="text-xs text-zinc-500">
+                            {safeRound(row.cur.packageSize, 2)} {row.cur.packageUnit}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className={row.delta > 0 ? 'font-semibold text-red-600' : row.delta < 0 ? 'font-semibold text-emerald-700' : 'font-semibold text-zinc-700'}>
+                            {row.delta > 0 ? '+' : ''}{formatCurrencyCzk(row.delta)}
+                          </span>
+                        </td>
+                      </>
+                    ) : row.kind === 'single' ? (
+                      <>
+                        <td className="px-4 py-3 text-zinc-600">
+                          {new Date(row.at).toLocaleString('cs-CZ')}
+                        </td>
+                        <td className="px-4 py-3 text-zinc-500" colSpan={3}>
+                          Zatím jen 1 cenový záznam ({formatCurrencyCzk(row.price)}). Po druhé změně uvidíš rozdíl.
+                        </td>
+                      </>
+                    ) : (
+                      <>
+                        <td className="px-4 py-3 text-zinc-600">—</td>
+                        <td className="px-4 py-3 text-zinc-500" colSpan={3}>
+                          Zatím žádná cenová historie.
+                        </td>
+                      </>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

@@ -37,7 +37,7 @@ export function Header() {
         <span className="truncate text-sm font-semibold text-zinc-900 md:text-base">{title}</span>
 
         <div className="ml-auto flex items-center gap-2 md:hidden">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-white">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-600 text-white">
             <span className="text-[10px] font-bold">GA</span>
           </div>
         </div>

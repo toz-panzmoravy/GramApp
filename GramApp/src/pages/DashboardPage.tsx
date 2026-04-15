@@ -87,39 +87,39 @@ export function DashboardPage() {
   const CATEGORIES: IngredientCategory[] = useMemo(() => ['dort', 'zakusek', 'cukrovi', 'jine'], [])
 
   const inputCls =
-    'rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4 placeholder:text-zinc-400'
+    'rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4 placeholder:text-zinc-400'
 
   return (
     <div className="grid gap-5">
       <div className="grid gap-3 sm:grid-cols-2">
         <Link
           to="/suroviny"
-          className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-amber-200 hover:bg-amber-50/40"
+          className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-sky-200 hover:bg-sky-50/40"
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 transition-colors group-hover:bg-amber-200">
-            <Package size={22} className="text-amber-600" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-100 transition-colors group-hover:bg-sky-200">
+            <Package size={22} className="text-sky-700" />
           </div>
           <div>
             <div className="text-2xl font-bold text-zinc-900">{ingredientCount}</div>
             <div className="text-sm font-medium text-zinc-600">Surovin</div>
           </div>
-          <div className="ml-auto text-xs font-semibold text-amber-600 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="ml-auto text-xs font-semibold text-sky-700 opacity-0 transition-opacity group-hover:opacity-100">
             Zobrazit →
           </div>
         </Link>
 
         <Link
           to="/recepty"
-          className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-amber-200 hover:bg-amber-50/40"
+          className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-sky-200 hover:bg-sky-50/40"
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 transition-colors group-hover:bg-amber-200">
-            <UtensilsCrossed size={22} className="text-amber-600" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-100 transition-colors group-hover:bg-sky-200">
+            <UtensilsCrossed size={22} className="text-sky-700" />
           </div>
           <div>
             <div className="text-2xl font-bold text-zinc-900">{recipeCount}</div>
             <div className="text-sm font-medium text-zinc-600">Receptů</div>
           </div>
-          <div className="ml-auto text-xs font-semibold text-amber-600 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="ml-auto text-xs font-semibold text-sky-700 opacity-0 transition-opacity group-hover:opacity-100">
             Zobrazit →
           </div>
         </Link>
@@ -127,8 +127,8 @@ export function DashboardPage() {
 
       {isEmpty ? (
         <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-12 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50">
-            <UtensilsCrossed size={26} className="text-amber-500" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50">
+            <UtensilsCrossed size={26} className="text-sky-600" />
           </div>
           <div>
             <div className="text-base font-semibold text-zinc-900">Vítej v GramApp!</div>
@@ -137,7 +137,7 @@ export function DashboardPage() {
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
-              className="flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+              className="flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
               onClick={() => {
                 setIngredientsOpen(true)
                 ingNameRef.current?.focus()
@@ -165,12 +165,12 @@ export function DashboardPage() {
             {/* Poslední změny = vývoj ceny posledního receptu */}
             <div className="rounded-2xl border border-zinc-200 bg-white p-5">
               <div className="mb-3 flex items-center gap-2">
-                <TrendingUp size={16} className="text-amber-500" />
+                <TrendingUp size={16} className="text-sky-600" />
                 <div className="text-sm font-semibold text-zinc-900">Poslední změny cen</div>
                 <div className="ml-auto flex items-center gap-2 text-xs font-semibold text-zinc-500">
                   <LineChart size={14} className="text-zinc-400" />
                   {lastRecipe ? (
-                    <Link className="text-amber-600 hover:underline" to={`/recepty/${lastRecipe.id}`}>
+                    <Link className="text-sky-700 hover:underline" to={`/recepty/${lastRecipe.id}`}>
                       {lastRecipe.name}
                     </Link>
                   ) : (
@@ -199,8 +199,8 @@ export function DashboardPage() {
                 className="flex w-full items-center gap-3 px-5 py-4 text-left hover:bg-zinc-50/60"
                 onClick={() => setIngredientsOpen((v) => !v)}
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-100">
-                  <Package size={18} className="text-amber-600" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sky-100">
+                  <Package size={18} className="text-sky-700" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold text-zinc-900">Suroviny</div>
@@ -261,7 +261,7 @@ export function DashboardPage() {
                       <select
                         value={newIngUnit}
                         onChange={(e) => setNewIngUnit(e.target.value as Unit)}
-                        className="rounded-xl border border-zinc-200 bg-white px-2 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+                      className="rounded-xl border border-zinc-200 bg-white px-2 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
                       >
                         {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
                       </select>
@@ -279,7 +279,7 @@ export function DashboardPage() {
                     <button
                       type="button"
                       disabled={!newIngName.trim() || addingIng}
-                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600 disabled:opacity-40"
+                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-40"
                       onClick={async () => {
                         if (!newIngName.trim() || addingIng) return
                         setAddingIng(true)
@@ -324,8 +324,8 @@ export function DashboardPage() {
                 className="flex w-full items-center gap-3 px-5 py-4 text-left hover:bg-zinc-50/60"
                 onClick={() => setRecipesOpen((v) => !v)}
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-100">
-                  <UtensilsCrossed size={18} className="text-amber-600" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sky-100">
+                  <UtensilsCrossed size={18} className="text-sky-700" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold text-zinc-900">Recepty</div>
@@ -373,7 +373,7 @@ export function DashboardPage() {
                     <select
                       value={newRecipeCategory}
                       onChange={(e) => setNewRecipeCategory(e.target.value as IngredientCategory)}
-                      className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-amber-400/30 transition focus:border-amber-400 focus:ring-4"
+                      className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none ring-sky-500/25 transition focus:border-sky-400 focus:ring-4"
                       title="Kategorie"
                     >
                       {CATEGORIES.map((c) => (
@@ -385,7 +385,7 @@ export function DashboardPage() {
                     <button
                       type="button"
                       disabled={!newRecipeName.trim() || addingRecipe}
-                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600 disabled:opacity-40"
+                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-40"
                       onClick={async () => {
                         if (!newRecipeName.trim() || addingRecipe) return
                         setAddingRecipe(true)
@@ -521,7 +521,7 @@ function LastRecipeCostMiniChart(props: {
             labelFormatter={(d) => formatDayCs(String(d))}
             contentStyle={{ borderRadius: 12, border: '1px solid #e4e4e7' }}
           />
-          <Line type="monotone" dataKey="total" stroke="#f59e0b" strokeWidth={2} dot={false} />
+          <Line type="monotone" dataKey="total" stroke="#0284c7" strokeWidth={2} dot={false} />
         </RLineChart>
       </ResponsiveContainer>
     </div>

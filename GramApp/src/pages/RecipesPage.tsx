@@ -67,7 +67,7 @@ export function RecipesPage() {
         </div>
         <button
           type="button"
-          className="flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-600"
+          className="flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-700"
           onClick={() => setShowForm((v) => !v)}
         >
           <Plus size={15} />
@@ -99,8 +99,8 @@ export function RecipesPage() {
           <div className="rounded-2xl border border-zinc-200 bg-white p-8 text-center text-sm text-zinc-400">Načítám…</div>
         ) : filtered.length === 0 && items.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-12 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50">
-              <UtensilsCrossed size={22} className="text-amber-500" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50">
+              <UtensilsCrossed size={22} className="text-sky-600" />
             </div>
             <div>
               <div className="font-semibold text-zinc-900">Žádné recepty</div>
@@ -109,7 +109,7 @@ export function RecipesPage() {
             <button
               type="button"
               onClick={() => setShowForm(true)}
-              className="mt-1 flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+              className="mt-1 flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
             >
               <Plus size={15} />
               Přidat recept
@@ -128,10 +128,10 @@ export function RecipesPage() {
               </thead>
               <tbody>
                 {filtered.map((r) => (
-                  <tr key={r.id} className="group border-t border-zinc-100 transition-colors hover:bg-amber-50/40">
+                  <tr key={r.id} className="group border-t border-zinc-100 transition-colors hover:bg-sky-50/40">
                     <td className="px-4 py-3">
                       <Link
-                        className="font-semibold text-zinc-900 hover:text-amber-700 group-hover:underline"
+                        className="font-semibold text-zinc-900 hover:text-sky-800 group-hover:underline"
                         to={`/recepty/${r.id}`}
                       >
                         {r.name}
@@ -145,7 +145,7 @@ export function RecipesPage() {
                     <td className="px-4 py-3 font-medium text-zinc-900">
                       {r.id && totals[r.id] != null ? formatCurrencyCzk(totals[r.id]) : '—'}
                     </td>
-                    <td className="px-2 py-3 text-right text-zinc-300 group-hover:text-amber-400">›</td>
+                    <td className="px-2 py-3 text-right text-zinc-300 group-hover:text-sky-400">›</td>
                   </tr>
                 ))}
                 {filtered.length === 0 && items.length > 0 && (
