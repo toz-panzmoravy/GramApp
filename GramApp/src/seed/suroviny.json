@@ -1,0 +1,107 @@
+{
+  "korpus": {
+    "mouka_hladka_psenicna": {
+      "nazev": "Český Mlynář Mouka pšeničná hladká 1 kg",
+      "url": "https://www.rohlik.cz/1316775-cesky-mlynar-mouka-psenicna-hladka",
+      "mnozstvi_typicke_recept": "200 g",
+      "baleni": "1 kg",
+      "cena_baleni_kc": 9.9,
+      "cena_za_kg_kc": 9.9
+    },
+    "cukr_krupice_krystal": {
+      "nazev": "Kitchin Cukr krystal 1 kg",
+      "url": "https://www.rohlik.cz/1466508-kitchin-cukr-krystal",
+      "mnozstvi_typicke_recept": "150 g",
+      "baleni": "1 kg",
+      "cena_baleni_kc": 19.0,
+      "cena_za_kg_kc": 19.9
+    },
+    "vejce": {
+      "nazev": "Schubert Podestýlková čerstvá vejce bílá M 10 ks",
+      "url": "https://www.rohlik.cz/c300123775-vejce",
+      "mnozstvi_typicke_recept": "4 ks",
+      "baleni": "10 ks",
+      "cena_baleni_kc": 74.9,
+      "cena_za_kus_kc": 7.49
+    },
+    "kyprici_prasek": {
+      "nazev": "Kávoviny Kypřicí prášek do pečiva 13 g",
+      "url": "https://www.rohlik.cz/c300106030-kyprici-prasky-a-drozdi",
+      "mnozstvi_typicke_recept": "1 baleni (12–13 g)",
+      "baleni": "13 g",
+      "cena_baleni_kc": 18.9
+    }
+  },
+  "krem": {
+    "smetana_ke_slehání": {
+      "nazev": "Miil Čerstvá smetana ke šlehání 33% 250 ml",
+      "url": "https://www.rohlik.cz/1442422-miil-cerstva-smetana-ke-slehani-33",
+      "mnozstvi_typicke_recept": "500 ml (2x 250 ml)",
+      "baleni": "250 ml",
+      "cena_baleni_kc": 32.9,
+      "cena_za_litr_kc": 131.6
+    },
+    "maslo": {
+      "nazev": "Miil Máslo 82% 250 g",
+      "url": "https://www.rohlik.cz/c300122554-maslo-tuky-a-margariny",
+      "mnozstvi_typicke_recept": "250 g",
+      "baleni": "250 g",
+      "cena_baleni_kc": 69.9,
+      "cena_za_kg_kc": 239.6
+    },
+    "cukr_moucka": {
+      "nazev": "Kitchin Cukr moučka 1 kg",
+      "url": "https://www.rohlik.cz/c300106008-cukr-sirupy-a-nahradni-sladidla",
+      "mnozstvi_typicke_recept": "150–200 g",
+      "baleni": "1 kg",
+      "cena_baleni_kc": 17.9,
+      "cena_za_kg_kc": 21.9
+    },
+    "vanilkovy_cukr_volitelne": {
+      "nazev": "Dr.Oetker Vanilkový cukr 3x8 g",
+      "url": "https://www.rohlik.cz/c300106008-cukr-sirupy-a-nahradni-sladidla",
+      "mnozstvi_typicke_recept": "1 sáček (8 g)",
+      "baleni": "24 g (3x8 g)",
+      "cena_baleni_kc": 23.9
+    },
+    "mascarpone": {
+      "nazev": "Miil Mascarpone 250 g",
+      "url": "https://www.rohlik.cz/1468808-miil-mascarpone",
+      "poznamka": "levnější běžná varianta mascarpone",
+      "mnozstvi_typicke_recept": "250–500 g (1–2 kelímky)",
+      "baleni": "250 g",
+      "cena_baleni_kc": 47.6,
+      "cena_za_kg_kc": 190.4
+    }
+  },
+  "mleko": {
+    "mleko_plnotucne_trvanlive": {
+      "nazev": "Miil Trvanlivé plnotučné mléko 3,5% 1 l",
+      "url": "https://www.rohlik.cz/1441838-miil-trvanlive-plnotucne-mleko-3-5",
+      "poznamka": "levnější univerzální varianta",
+      "mnozstvi_typicke_recept": "50–150 ml (např. do krému nebo piškotu)",
+      "baleni": "1 l",
+      "cena_baleni_kc": 17.9,
+      "cena_za_litr_kc": 17.9
+    },
+    "mleko_plnotucne_cerstve": {
+      "nazev": "Miil Čerstvé mléko plnotučné 3,5% 1 l",
+      "url": "https://www.rohlik.cz/1456220-miil-cerstve-mleko-plnotucne-3-5",
+      "poznamka": "čerstvé, o něco dražší než trvanlivé",
+      "mnozstvi_typicke_recept": "50–150 ml",
+      "baleni": "1 l",
+      "cena_baleni_kc": 29.9,
+      "cena_za_litr_kc": 29.9
+    },
+    "mleko_polotucne_cerstve": {
+      "nazev": "Miil Čerstvé mléko polotučné 1,5% 1 l",
+      "url": "https://www.rohlik.cz/c300105001-mleko-a-mlecne-napoje",
+      "poznamka": "levnější, vhodné spíš do těsta než do krémů",
+      "mnozstvi_typicke_recept": "50–150 ml",
+      "baleni": "1 l",
+      "cena_baleni_kc": 23.9,
+      "cena_za_litr_kc": 23.9
+    }
+  }
+}
+
